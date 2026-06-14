@@ -10,6 +10,7 @@ public class Main {
     }
 
     public static List<Quote>  createFamousQuoteWriters() {
-        return Collections.emptyList();
+        Writer garciaMarquez = new Writer("Gabriel García Marquez", "Uno no se muere cuando debe, sino cuando puede", List.of("Cien años de soledad", "El amor en tiempos de cólera"));
+        return List.of(garciaMarquez);
     }
 }

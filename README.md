@@ -1,6 +1,6 @@
 # Git examples
 
-## Básico
+## Consideraciones previas
 
 ### 1.- Git es un SCM (Source Code Management)
 - Sistema de control de versiones distribuido.
@@ -22,14 +22,62 @@
 
 ### 3.- El desarrollar es amo y señor de la rama donde trabaja / una rama por desarrollador
 - Es el responsable de la evolución del código en la rama.
-- Puede elegir como trabajar en ella. 
+- Puede elegir como trabajar en ella.
 
 #### Entonces
 - Debe estar pendiente de los cambios introducidos en la rama principal.
 - Puede decidir hacer uno o varios commits
 - Elige como sincronizar su rama con la principal.
 
+# Ejemplos
+## Escenario
 ```mermaid
 gitGraph
     commit id: "Initial commit"
+    commit id: "Structure project"
+    
+    branch feature/add-vargas-llosa
+    checkout feature/add-vargas-llosa
+    commit id: "Add Vargas Llosa"
+    
+    checkout main
+    commit id: "Update README.md"
+    
+    branch feature/add-garcia-marquez
+    checkout feature/add-garcia-marquez
+    commit id: "Add Garcia Marquez"
+    
 ```
+## Ejemplo 1: Commit único, amend
+``` bash
+git commit --amend
+```
+## Ejemplo 2: Commit único, squash
+```mermaid
+gitGraph
+    commit id: "Initial commit"
+    commit id: "Structure project"
+    
+    branch feature/add-vargas-llosa
+    checkout feature/add-vargas-llosa
+    commit id: "Add Vargas Llosa"
+    commit id: "Update README.md"
+    commit id: "Remove trailing spaces"
+    
+```
+
+```mermaid
+gitGraph
+    commit id: "Initial commit"
+    commit id: "Structure project"
+    
+    branch feature/add-vargas-llosa
+    checkout feature/add-vargas-llosa
+    commit id: "Add Vargas Llosa"
+    
+```
+## Ejemplo 3: Push -- force
+
+## Ejemplo 4: Merge from main
+
+## Ejemplo 5: Rebase onto main

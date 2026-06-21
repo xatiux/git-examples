@@ -29,8 +29,7 @@
 - Puede decidir hacer uno o varios commits
 - Elige como sincronizar su rama con la principal.
 
-# Ejemplos
-## Escenario
+## Escenario Inicial
 ```mermaid
 gitGraph
     commit id: "Initial commit"
@@ -48,11 +47,35 @@ gitGraph
     commit id: "Add Garcia Marquez"
     
 ```
-## Ejemplo 1: Commit único, amend
+## Escenario 1: Commit único, amend, merge main into feature
+```mermaid
+gitGraph
+    commit id: "Initial commit"
+    commit id: "Structure project"
+    commit id: "Update README.md"
+    
+    branch feature/add-garcia-marquez
+    checkout feature/add-garcia-marquez
+    commit id: "Add Garcia Marquez"
+    
+```
 ``` bash
 git commit --amend
 ```
-## Ejemplo 2: Commit único, squash
+``` bash
+git fetch origin
+git merge main
+```
+``` bash
+git push --force origin feature/add-garcia-marquez
+```
+## Escenario 2: Commit único, squash, rebase feature onto main
+``` bash
+git add .
+git commit -m "Update README.md"
+git add .
+git commit -m "Remove trailing spaces"
+```
 ```mermaid
 gitGraph
     commit id: "Initial commit"
@@ -65,7 +88,6 @@ gitGraph
     commit id: "Remove trailing spaces"
     
 ```
-
 ```mermaid
 gitGraph
     commit id: "Initial commit"
@@ -76,8 +98,10 @@ gitGraph
     commit id: "Add Vargas Llosa"
     
 ```
-## Ejemplo 3: Push -- force
-
-## Ejemplo 4: Merge from main
-
-## Ejemplo 5: Rebase onto main
+``` bash
+git fetch origin
+git rebase main
+```
+``` bash
+git push --force origin feature/add-vargas-llosa
+```
